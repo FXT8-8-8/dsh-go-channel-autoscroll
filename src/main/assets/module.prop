@@ -1,0 +1,6 @@
+id=dshgo_channel_autoscroll
+name=DSH Go渠道自动定位
+version=2.3.3
+versionCode=12231739
+author=FXT8-8-8
+description=模型选择界面自动把选中渠道滚到可见区域，无需左右滑动

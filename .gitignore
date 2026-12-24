@@ -1,0 +1,4 @@
+build/
+.backup/
+工具/blutter/__pycache__/
+*.pyc
