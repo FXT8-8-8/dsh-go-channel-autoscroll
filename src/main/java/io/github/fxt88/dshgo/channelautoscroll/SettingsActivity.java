@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
+import android.view.Window;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -38,7 +39,7 @@ public class SettingsActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.parseColor("#12151c"));
-        root.setPadding(48, 56, 48, 48);
+        root.setPadding(48, 110, 48, 48);
 
         int iconId = getResources().getIdentifier("ic_launcher", "mipmap", getPackageName());
         if (iconId != 0) {
@@ -98,6 +99,9 @@ public class SettingsActivity extends Activity {
         row.addView(reset);
         root.addView(row);
 
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
+        getWindow().setStatusBarColor(Color.parseColor("#12151c"));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         setContentView(root);
     }
 

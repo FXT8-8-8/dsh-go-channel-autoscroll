@@ -1,13 +1,11 @@
-# dsh-go 渠道自动定位（LSPosed 模块）
+# DSH Go渠道自动定位（LSPosed 模块）
 
-模型选择弹层渠道过多时，`_ChannelBar` 横向 `ListView.separated` 不会自动滚到当前渠道。本模块在 LSPosed 中注入 `io.github.ccch1mneyyy.dsh_app`（dsh-go App），通过 Dart AOT inline hook 在面板每次打开时把选中渠道滚进视野。
+模型选择弹层渠道过多时，自动把选中的模型渠道滚进视野。作用域：`io.github.ccch1mneyyy.dsh_app`（dsh-go）。
 
-## 原理与限制
-
-- 只挂 3 个函数：`_ChannelBar.build`（0x3931a40）、`showModelSheet`（0x2968a84）、`ScrollController` 构造内部（0x1c96664，写 `field_23` 之前）。
-- 目标偏移按渠道总数均分估算，并在上限 1390px 内 clamp（实测渠道栏 maxScrollExtent≈1405，超出会触发 `ScrollPosition` 校正打断胶囊高亮动画，出现选中态错位）。
-- 定位是估算的，**不保证居中**；渠道数量大幅变化时末尾渠道可能偏左。
-- 强制开启无障碍、语义树微调、`jumpTo` 校正等路线均已废弃（高亮错位或闪退）。
+- 原理：Dart AOT inline hook（4 个函数）+ 真实总宽采集 + 等宽均分估算，详见 `适配手册.md`
+- 配置面板：桌面图标打开，三个参数可覆盖（总宽/渠道宽/渠道数），留空动态
+- 适配版本：dsh-go 2.3.3 / Dart 3.13.5 / BuildId 826c5a5ee4b521e2f514011b8f1d2c58
+- dsh-go 升级后按 `适配手册.md` 适配（仓库自带适配好的 blutter）
 
 ## 构建
 
@@ -15,14 +13,8 @@
 sh build.sh
 ```
 
-产物在 `../安装包/`，签名文件 `build/debug.jks` 首次构建自动生成。
+产物 `../安装包/`，签名 `build/debug.jks` 首次自动生成。Android 9+（API 28），需 LSPosed。
 
 ## 使用
 
-LSPosed 中启用模块，作用域勾选 `io.github.ccch1mneyyy.dsh_app`（dsh-go），强停并重开 dsh-go，点「选择模型」即可。
-
-桌面图标已隐藏（无 `LAUNCHER` activity），LSPosed 模块列表仍显示图标。
-
-## 适配版本
-
-偏移针对当前 dsh-go 的 `libapp.so`（Dart 3.13.5 AOT 快照）。App 升级后偏移可能失效，需重新用 blutter 分析定位。
+LSPosed 启用模块 → 作用域勾 dsh-go → 强停重开 dsh-go → 点「选择模型」。
